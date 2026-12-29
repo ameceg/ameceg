@@ -62,7 +62,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <LogoReveal dataReady={true} />
+      <LogoReveal />
       <Navbar />
 
       <main>

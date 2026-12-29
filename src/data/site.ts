@@ -10,8 +10,8 @@ export const siteConfig = {
   tagline: 'The student association for manufacturing engineering at CEG.',
   description:
     'The Association of Manufacturing Engineers (AME) is the official student association of the Department of Manufacturing Engineering, CEG, Anna University.',
-  email: 'ame.ceg@example.com',
-  phone: '+91 00000 00000',
+  email: 'ame.ceg@annauniv.edu',
+  phone: '044-22357711',
   address: 'Department of Manufacturing Engineering, CEG, Anna University, Chennai',
   manusys: {
     label: 'Manusys',

@@ -89,7 +89,7 @@ export function buildTeamPresentationData(members: PopulatedMember[]): {
   const domainHeadsMap = new Map<string, PopulatedCommitteeMember[]>()
 
   Object.entries(AUTHORITATIVE_DOMAINS).forEach(([domainName, headNames]) => {
-    const heads: PopulatedCommitteeMember[] = headNames.map((name, i) => {
+    const heads: PopulatedCommitteeMember[] = headNames.map((name) => {
       const member = findMember(members, name)
       return {
         id: Math.random(),
