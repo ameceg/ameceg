@@ -41,6 +41,11 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-ame-canvas: var(--ame-canvas);
+  --color-ame-primary: var(--ame-primary);
+  --color-ame-secondary: var(--ame-secondary);
+  --color-ame-muted: var(--ame-muted);
+  --color-ame-light: var(--ame-light);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -76,6 +81,11 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.546 0.245 262.881);
+  --ame-canvas: #000001;
+  --ame-primary: #110f4a;
+  --ame-secondary: #121155;
+  --ame-muted: #5c5c87;
+  --ame-light: #fefefd;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
