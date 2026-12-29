@@ -73,53 +73,6 @@ function DomainPortrait({
   )
 }
 
-/** 
- * Layout variants based on number of domain heads.
- * Returns an array of Tailwind className strings for each portrait card.
- */
-function getPortraitLayout(count: number): string[] {
-  switch (count) {
-    case 1:
-      // Single: large centred portrait with max-width constraint
-      return ['w-full max-w-sm mx-auto aspect-[3/4]']
-
-    case 2:
-      // Two equal portraits
-      return ['flex-1 aspect-[3/4]', 'flex-1 aspect-[3/4]']
-
-    case 3:
-      // One hero + two smaller (hero takes 2/3 width on desktop via CSS)
-      return [
-        'hero-portrait',
-        'side-portrait',
-        'side-portrait',
-      ]
-
-    case 4:
-      // Asymmetric: 2 taller on left + 2 shorter on right
-      return [
-        'asymmetric-tall',
-        'asymmetric-tall',
-        'asymmetric-short',
-        'asymmetric-short',
-      ]
-
-    case 5:
-      // One large + four grid
-      return [
-        'hero-portrait',
-        'quad-portrait',
-        'quad-portrait',
-        'quad-portrait',
-        'quad-portrait',
-      ]
-
-    default:
-      // Fallback: equal flex columns
-      return Array(count).fill('flex-1 aspect-[3/4]')
-  }
-}
-
 /** Renders a 3-person layout: one hero portrait + 2 side portraits */
 function ThreePersonLayout({ heads }: { heads: PopulatedCommitteeMember[] }) {
   const [hero, ...sides] = heads
