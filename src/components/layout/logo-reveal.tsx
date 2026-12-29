@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const STAGE_TEXT_START = 0.22;
 const STAGE_TEXT_END = 0.55;
 const STAGE_REVEAL_START = 0.55;
+const AUTO_PLAY_DURATION_MS = 1800;
 
 function clamp01(value: number) {
   return Math.min(Math.max(value, 0), 1);
@@ -99,6 +100,7 @@ export function LogoReveal() {
     if (completed) return;
 
     let raf: number | null = null;
+    let startedAt: number | null = null;
 
     function render() {
       const overlay = overlayRef.current;
@@ -159,7 +161,7 @@ export function LogoReveal() {
       overlay.style.webkitMaskImage = mask;
 
       if (label) {
-        label.style.opacity = String(1 - Math.min(1, p * 6));
+        label.style.opacity = String(1 - normalize(p, 0.75, 1));
       }
     }
 
@@ -181,51 +183,23 @@ export function LogoReveal() {
       setCompleted(true);
     }
 
-    function applyProgress(delta: number) {
-      const next = clamp01(progressRef.current + delta);
+    function tick(now: number) {
+      if (startedAt === null) {
+        startedAt = now;
+      }
+
+      const next = clamp01((now - startedAt) / AUTO_PLAY_DURATION_MS);
 
       progressRef.current = next;
+      render();
 
       if (next >= 1) {
         finish();
         return;
       }
 
-      requestRender();
+      raf = requestAnimationFrame(tick);
     }
-
-    function handleWheel(event: WheelEvent) {
-      event.preventDefault();
-
-      const delta = Math.max(-120, Math.min(120, event.deltaY));
-
-      applyProgress(delta / 900);
-    }
-
-    let touchStartY: number | null = null;
-
-    function handleTouchStart(event: TouchEvent) {
-      touchStartY = event.touches[0].clientY;
-    }
-
-    function handleTouchMove(event: TouchEvent) {
-      if (touchStartY == null) return;
-
-      event.preventDefault();
-
-      const y = event.touches[0].clientY;
-      const delta = touchStartY - y;
-
-      touchStartY = y;
-
-      applyProgress(delta / 900);
-    }
-
-    function handleTouchEnd() {
-      touchStartY = null;
-    }
-
-    requestRender();
 
     const fontsReady = document.fonts?.ready;
 
@@ -234,27 +208,12 @@ export function LogoReveal() {
     }
 
     if (ready) {
-      window.addEventListener("wheel", handleWheel, {
-        passive: false,
-      });
-
-      window.addEventListener("touchstart", handleTouchStart, {
-        passive: true,
-      });
-
-      window.addEventListener("touchmove", handleTouchMove, {
-        passive: false,
-      });
-
-      window.addEventListener("touchend", handleTouchEnd);
+      raf = requestAnimationFrame(tick);
+    } else {
+      requestRender();
     }
 
     return () => {
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
-
       if (raf != null) {
         cancelAnimationFrame(raf);
       }
@@ -379,7 +338,7 @@ export function LogoReveal() {
           The handoff is sequential rather than a cross-fade, so there is a real
           quiet beat instead of two lines sharing the frame. On readiness the
           timeline is: scan powers down and LOADING fades out over 250ms, a
-          ~100ms beat where only the static rule remains, then SCROLL TO ENTER
+          ~100ms beat where only the static rule remains, then WELCOME
           fades in over 400ms. The 350ms delay lives in the base classes, not
           the ready branch — putting it in the branch would remove the delay on
           the very frame it is meant to take effect.
@@ -417,7 +376,7 @@ export function LogoReveal() {
               ready ? "opacity-100" : "opacity-0",
             )}
           >
-            Scroll to enter
+            Welcome
           </span>
         </div>
 
